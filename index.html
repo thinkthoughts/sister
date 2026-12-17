@@ -21,10 +21,12 @@
 <label class="choice"><input id="nonfiction" type="checkbox" checked><span><strong>Nonfiction</strong><small>Her sister is afraid.</small></span></label>
 </fieldset>
 <label class="field">Workspace ID <span class="muted">(local)</span><span id="entryId" class="id muted" style="display:block"></span></label>
-<label class="field">DID <span class="muted">(optional)</span><input id="entryDid" maxlength="512" placeholder="did:…" autocomplete="off" spellcheck="false" pattern="did:[a-z0-9]+:[^\\s]+"></label>
+<label class="field">Handle or DID <span class="muted">(optional)</span><input id="entryDid" maxlength="512" placeholder="@vss365.now or did:…" autocomplete="off" spellcheck="false"></label>
+<p class="id muted" id="identityHint">Handle resolution is public; it does not authenticate ownership.</p>
 <label class="field">Workspace name<input id="entryName" maxlength="160" placeholder="Your Workspace"></label>
 <div class="actions"><button id="enter" type="submit" class="primary">Specify Your Workspace →</button></div>
 <p id="entryStatus" role="status" class="notice"></p>
+<p><a href="http://127.0.0.1:8730/" target="_blank" rel="noopener noreferrer">Open private RLT Studio demo ↗</a><br><small>Requires your SSH tunnel and current Studio session.</small></p>
 </form></div>
 </section>
 <section id="studio" hidden>
@@ -50,6 +52,7 @@
 </form>
 </section>
 <section id="other" hidden><h1 id="viewTitle"></h1><p class="muted" id="viewDescription"></p><p class="notice">This view is a preview. No checker or private Studio server is connected.</p><button id="back" type="button">Your Workspace</button></section>
+<p><a href="http://127.0.0.1:8730/" target="_blank" rel="noopener noreferrer">Open private RLT Studio demo ↗</a></p>
 <p class="notice">Studio interface prototype · Local browser storage · No verification performed.</p>
 <p id="status" role="status" class="notice"></p>
 </div></div></section>
@@ -65,15 +68,47 @@ $("entryId").textContent=initialId||"Secure browser context required";
 const views={"Workspaces":"", "Prove":"Mathematical expressions and proof discovery.", "Audit":"Proof replay, assumptions and evidence boundaries.", "Compare":"Specified correspondence and computational comparisons.", "Evidence":"Artifacts, records and reciprocal verification.", "Reading points":"Reading and writing practice.", "System":"Local software and verification backends."};
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$("status").textContent=$("entryStatus").textContent="";}catch{$("status").textContent=$("entryStatus").textContent="Browser storage unavailable; changes last only for this session.";}}
 function selection(){return {fiction:$("fiction").checked,nonfiction:$("nonfiction").checked};}
-function sync(){ $("enter").disabled=!initialId||(!$("fiction").checked&&!$("nonfiction").checked); }
+let resolving=false;
+function sync(){ $("enter").disabled=resolving||!initialId||(!$("fiction").checked&&!$("nonfiction").checked); }
 $("fiction").addEventListener("change",sync);
 $("vague").addEventListener("change",()=>{$("nonfiction").checked=$("vague").checked;sync();});
 $("nonfiction").addEventListener("change",()=>{$("vague").checked=$("nonfiction").checked;sync();});
-function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("didDisplay").textContent=data.did?"DID (declared, unverified): "+data.did:"";$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");for(const v of [r.name,r.spec,"Registered","—"]){const td=document.createElement("td");td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points registered.";td.className="muted";tr.append(td);$("rows").append(tr);}}
+function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("didDisplay").textContent=data.did?((data.handle?"@"+data.handle+" · ":"")+data.did+" · Ownership not authenticated"):"";$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");for(const v of [r.name,r.spec,"Registered","—"]){const td=document.createElement("td");td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points registered.";td.className="muted";tr.append(td);$("rows").append(tr);}}
 function showView(v){$("workspace").hidden=v!=="Workspaces";$("other").hidden=v==="Workspaces";$("viewTitle").textContent=v;$("viewDescription").textContent=views[v];for(const b of $("nav").children){if(b.textContent===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}
 for(const v of Object.keys(views)){const b=document.createElement("button");b.type="button";b.textContent=v;b.addEventListener("click",()=>showView(v));$("nav").append(b);}
-function route(){const open=location.hash==="#workspace"&&data;$("entrance").hidden=!!open;$("studio").hidden=!open;if(open){render();showView("Workspaces");}else if(data){$("entryName").value=data.name==="Your Workspace"?"":data.name;$("entryDid").value=data.did||"";$("fiction").checked=data.admission.fiction;$("vague").checked=$("nonfiction").checked=data.admission.nonfiction;sync();}}
-$("entryForm").addEventListener("submit",e=>{e.preventDefault();const a=selection();if(!a.fiction&&!a.nonfiction)return;if(!initialId)return;if(!data)data={id:initialId,name:"Your Workspace",source:"",rows:[],admission:a};data.admission=a;data.name=$("entryName").value.trim()||"Your Workspace";data.did=$("entryDid").value.trim();save();location.hash="workspace";route();});
+function route(){const open=location.hash==="#workspace"&&data;$("entrance").hidden=!!open;$("studio").hidden=!open;if(open){render();showView("Workspaces");}else if(data){$("entryName").value=data.name==="Your Workspace"?"":data.name;$("entryDid").value=data.handle?"@"+data.handle:data.did||"";$("fiction").checked=data.admission.fiction;$("vague").checked=$("nonfiction").checked=data.admission.nonfiction;sync();}}
+async function resolveIdentity(value){
+ const raw=value.trim();
+ if(!raw)return {did:"",handle:""};
+ if(/^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$/.test(raw))return {did:raw,handle:""};
+ const handle=raw.replace(/^@/,"").toLowerCase();
+ if(!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(handle)||handle.length>253)throw Error("Enter a valid handle or DID.");
+ const endpoint=new URL("https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle");
+ endpoint.searchParams.set("handle",handle);
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
+ try{
+ const response=await fetch(endpoint,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+ if(!response.ok)throw Error("Handle could not be resolved. Check it or enter a DID.");
+ const result=await response.json();
+ if(typeof result.did!=="string"||!/^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$/.test(result.did))throw Error("Invalid resolution response.");
+ return {did:result.did,handle};
+ }finally{clearTimeout(timer);}
+}
+$("entryForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(resolving||!initialId)return;
+ const a=selection();if(!a.fiction&&!a.nonfiction)return;
+ const name=$("entryName").value.trim()||"Your Workspace";
+ const raw=$("entryDid").value;
+ resolving=true;sync();$("entryStatus").textContent=raw.trim()?"Resolving identity…":"";
+ try{
+ const identity=await resolveIdentity(raw);
+ if($("entryDid").value!==raw||$("entryName").value.trim()!==(name==="Your Workspace"?"":name)&&$("entryName").value.trim()!==name||JSON.stringify(selection())!==JSON.stringify(a))throw Error("Specification changed; submit again.");
+ if(!data)data={id:initialId,name:"Your Workspace",source:"",rows:[],admission:a};
+ data.admission=a;data.name=name;data.did=identity.did;data.handle=identity.handle;
+ save();location.hash="workspace";route();
+ }catch(err){$("entryStatus").textContent=err.name==="AbortError"?"Identity lookup timed out. Try again or enter a DID.":err.message||"Identity lookup failed.";}
+ finally{resolving=false;sync();}
+});
 $("customize").addEventListener("click",()=>{const open=$("customForm").hidden;$("customForm").hidden=!open;$("customize").setAttribute("aria-expanded",String(open));if(open){$("name").value=data.name;$("source").value=data.source||"";$("name").focus();}});
 function closeCustom(){$("customForm").hidden=true;$("customize").setAttribute("aria-expanded","false");}
 $("cancelCustom").addEventListener("click",closeCustom);
