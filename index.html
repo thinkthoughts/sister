@@ -20,7 +20,11 @@
 <label class="choice"><input id="vague" type="checkbox" checked><span><strong>Vague</strong><small>It's dark.</small></span></label>
 <label class="choice"><input id="nonfiction" type="checkbox" checked><span><strong>Nonfiction</strong><small>Her sister is afraid.</small></span></label>
 </fieldset>
-<div class="actions"><button id="enter" type="submit" class="primary">Your Workspace →</button></div>
+<label class="field">Workspace ID <span class="muted">(local)</span><span id="entryId" class="id muted" style="display:block"></span></label>
+<label class="field">DID <span class="muted">(optional)</span><input id="entryDid" maxlength="512" placeholder="did:…" autocomplete="off" spellcheck="false" pattern="did:[a-z0-9]+:[^\\s]+"></label>
+<label class="field">Workspace name<input id="entryName" maxlength="160" placeholder="Your Workspace"></label>
+<div class="actions"><button id="enter" type="submit" class="primary">Specify Your Workspace →</button></div>
+<p id="entryStatus" role="status" class="notice"></p>
 </form></div>
 </section>
 <section id="studio" hidden>
@@ -29,7 +33,7 @@
 <div>
 <section id="workspace">
 <div class="row"><div><h1 id="workspaceName">Your Workspace</h1><p class="id muted" id="workspaceId"></p></div><button id="customize" type="button" aria-expanded="false">Customize</button></div>
-<p class="muted" id="constraint"></p>
+<p class="muted" id="constraint"></p><p class="id muted" id="didDisplay"></p>
 <form class="panel" id="customForm" hidden>
 <label class="field">Name<input id="name" maxlength="160" required></label>
 <label class="field">Source identifier<input id="source" maxlength="400" placeholder="DOI, arXiv ID, repository…"></label>
@@ -56,18 +60,20 @@
 const $=id=>document.getElementById(id), key="sister.workspace.preview.v1";
 let data=null;
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved.id==="string"&&Array.isArray(saved.rows)&&saved.admission)data=saved;}catch{}
+const initialId=data?.id || (typeof crypto.randomUUID==="function"?crypto.randomUUID():null);
+$("entryId").textContent=initialId||"Secure browser context required";
 const views={"Workspaces":"", "Prove":"Mathematical expressions and proof discovery.", "Audit":"Proof replay, assumptions and evidence boundaries.", "Compare":"Specified correspondence and computational comparisons.", "Evidence":"Artifacts, records and reciprocal verification.", "Reading points":"Reading and writing practice.", "System":"Local software and verification backends."};
-function save(){try{localStorage.setItem(key,JSON.stringify(data));$("status").textContent="";}catch{$("status").textContent="Browser storage unavailable; changes last only for this session.";}}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));$("status").textContent=$("entryStatus").textContent="";}catch{$("status").textContent=$("entryStatus").textContent="Browser storage unavailable; changes last only for this session.";}}
 function selection(){return {fiction:$("fiction").checked,nonfiction:$("nonfiction").checked};}
-function sync(){ $("enter").disabled=!$("fiction").checked&&!$("nonfiction").checked; }
+function sync(){ $("enter").disabled=!initialId||(!$("fiction").checked&&!$("nonfiction").checked); }
 $("fiction").addEventListener("change",sync);
 $("vague").addEventListener("change",()=>{$("nonfiction").checked=$("vague").checked;sync();});
 $("nonfiction").addEventListener("change",()=>{$("vague").checked=$("nonfiction").checked;sync();});
-function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");for(const v of [r.name,r.spec,"Registered","—"]){const td=document.createElement("td");td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points registered.";td.className="muted";tr.append(td);$("rows").append(tr);}}
+function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("didDisplay").textContent=data.did?"DID (declared, unverified): "+data.did:"";$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");for(const v of [r.name,r.spec,"Registered","—"]){const td=document.createElement("td");td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points registered.";td.className="muted";tr.append(td);$("rows").append(tr);}}
 function showView(v){$("workspace").hidden=v!=="Workspaces";$("other").hidden=v==="Workspaces";$("viewTitle").textContent=v;$("viewDescription").textContent=views[v];for(const b of $("nav").children){if(b.textContent===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}
 for(const v of Object.keys(views)){const b=document.createElement("button");b.type="button";b.textContent=v;b.addEventListener("click",()=>showView(v));$("nav").append(b);}
-function route(){const open=location.hash==="#workspace"&&data;$("entrance").hidden=!!open;$("studio").hidden=!open;if(open){render();showView("Workspaces");}else if(data){$("fiction").checked=data.admission.fiction;$("vague").checked=$("nonfiction").checked=data.admission.nonfiction;sync();}}
-$("entryForm").addEventListener("submit",e=>{e.preventDefault();const a=selection();if(!a.fiction&&!a.nonfiction)return;if(!data){if(!crypto.randomUUID){alert("A secure browser context is required to generate a workspace identity.");return;}data={id:crypto.randomUUID(),name:"Your Workspace",source:"",rows:[],admission:a};}else data.admission=a;save();location.hash="workspace";route();});
+function route(){const open=location.hash==="#workspace"&&data;$("entrance").hidden=!!open;$("studio").hidden=!open;if(open){render();showView("Workspaces");}else if(data){$("entryName").value=data.name==="Your Workspace"?"":data.name;$("entryDid").value=data.did||"";$("fiction").checked=data.admission.fiction;$("vague").checked=$("nonfiction").checked=data.admission.nonfiction;sync();}}
+$("entryForm").addEventListener("submit",e=>{e.preventDefault();const a=selection();if(!a.fiction&&!a.nonfiction)return;if(!initialId)return;if(!data)data={id:initialId,name:"Your Workspace",source:"",rows:[],admission:a};data.admission=a;data.name=$("entryName").value.trim()||"Your Workspace";data.did=$("entryDid").value.trim();save();location.hash="workspace";route();});
 $("customize").addEventListener("click",()=>{const open=$("customForm").hidden;$("customForm").hidden=!open;$("customize").setAttribute("aria-expanded",String(open));if(open){$("name").value=data.name;$("source").value=data.source||"";$("name").focus();}});
 function closeCustom(){$("customForm").hidden=true;$("customize").setAttribute("aria-expanded","false");}
 $("cancelCustom").addEventListener("click",closeCustom);
