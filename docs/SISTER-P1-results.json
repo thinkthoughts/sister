@@ -1,0 +1,112 @@
+{
+ "verdict": "PASS",
+ "browser": "159.0.8154.112",
+ "shipped": {
+  "index.html": "ce5796edfdfbe9a1e1eef1696986e6156ba556ec411e2ab39ffcaf15e5719560",
+  "app.js": "68dea87bfeb57e4e9f413ce5bd3c04ecf26cb2a411d0698982ed4df98c0ddc15",
+  "records.js": "54d9fb0d285aa8f8372f75456ea52e80e90ca620f4d1d8ba6f21c6d4ef4553fb",
+  "style.css": "89f2e983ae0d060541dfc8a7b3eda7255161e1c402cadd15d22cb399024e7bcf",
+  "records/index.json": "4e7914d482363366511a41b8347245b291ecc9ca4941e4bcd2da09c09fd381af",
+  "records/rlt-rl-001bd.json": "4964bcdc40576116f48c0b0ede91b839a22bb45926ebf2aaf629f2f9b5a7abc1"
+ },
+ "controls": {
+  "I1": {
+   "result": "PASS",
+   "note": "both files identical"
+  },
+  "I2": {
+   "result": "PASS",
+   "note": "archive digest differs from the receipt"
+  },
+  "I3": {
+   "result": "PASS",
+   "note": "manifest digest differs from the receipt"
+  },
+  "I4": {
+   "result": "PASS",
+   "note": [
+    "S01-SOURCE.log: digest differs from the manifest",
+    "files and manifest differ: ['S01-SOURCE.log']",
+    "files and manifest differ: ['added.txt']",
+    "S01-SOURCE.log: listed twice",
+    "extra: only regular files are expected",
+    "../out.txt: outside the archive root"
+   ]
+  },
+  "I5": {
+   "result": "PASS"
+  },
+  "I6": {
+   "result": "PASS",
+   "note": "receipt says PASS and a sealed stage says otherwise"
+  },
+  "I7": {
+   "result": "PASS",
+   "note": [
+    "the receipt differs from the pinned identities",
+    "the register does not record this acceptance",
+    "RLT-RL-001BD-ACCEPTANCE/publication/2026-12-22/rlt-rl-001bd-vps-receipt.txt at 000000000000 is unavailable"
+   ]
+  },
+  "P1": {
+   "result": "PASS",
+   "note": "6 requests, all to the site"
+  },
+  "P2": {
+   "result": "PASS"
+  },
+  "P3": {
+   "result": "PASS"
+  },
+  "P4": {
+   "result": "PASS"
+  },
+  "P5": {
+   "result": "PASS",
+   "note": "6 files"
+  },
+  "P6": {
+   "result": "PASS"
+  },
+  "P7": {
+   "result": "PASS"
+  },
+  "V1": {
+   "result": "PASS"
+  },
+  "V2": {
+   "result": "PASS"
+  },
+  "V3": {
+   "result": "PASS"
+  },
+  "V4": {
+   "result": "PASS"
+  },
+  "V5": {
+   "result": "PASS",
+   "note": "10 cases"
+  },
+  "V6": {
+   "result": "PASS"
+  },
+  "V7": {
+   "result": "PASS"
+  },
+  "V8": {
+   "result": "PASS"
+  },
+  "V9": {
+   "result": "PASS"
+  },
+  "V10": {
+   "result": "PASS"
+  },
+  "V11": {
+   "result": "PASS"
+  },
+  "U1": {
+   "result": "PASS"
+  }
+ }
+}
