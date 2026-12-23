@@ -75,7 +75,7 @@ Reading labels are displayed and stay out of the registration. They describe how
 
 ## Controls
 
-Draft ids; they are frozen on approval. Every control names its expected result before code exists, and a control that did not run makes the result INCOMPLETE.
+Draft ids; they are frozen on approval. The example workspace and its expected file (D1, T1) are committed then, before any code. Every control names its expected result before code exists, and a control that did not run makes the result INCOMPLETE.
 
 ### P2-0 · Studio baseline
 
