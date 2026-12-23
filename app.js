@@ -12,7 +12,7 @@ function sync(){ $("enter").disabled=resolving||!initialId||(!$("fiction").check
 $("fiction").addEventListener("change",sync);
 $("vague").addEventListener("change",()=>{$("nonfiction").checked=$("vague").checked;sync();});
 $("nonfiction").addEventListener("change",()=>{$("vague").checked=$("nonfiction").checked;sync();});
-function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("didDisplay").textContent=data.did?((data.handle?"@"+data.handle+" · ":"")+data.did+" · Ownership not authenticated"):"";$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");for(const v of [r.name,r.spec,"Draft","—"]){const td=document.createElement("td");td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points yet.";td.className="muted";tr.append(td);$("rows").append(tr);}}
+function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("didDisplay").textContent=data.did?((data.handle?"@"+data.handle+" · ":"")+data.did+" · Ownership not authenticated"):"";$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");tr.setAttribute("role","row");for(const [label,v] of [["Name",r.name],["Specification",r.spec],["State","Draft"],["Observation","—"]]){const td=document.createElement("td");td.setAttribute("role","cell");td.dataset.label=label;td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points yet.";td.className="muted";tr.append(td);$("rows").append(tr);}closeDraft();}
 function showView(v){$("workspace").hidden=v!=="Workspaces";$("evidence").hidden=v!=="Evidence";$("other").hidden=v==="Workspaces"||v==="Evidence";if(v==="Evidence")showRecord($("record"));$("viewTitle").textContent=v;$("viewDescription").textContent=views[v];for(const b of $("nav").children){if(b.textContent===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}
 for(const v of Object.keys(views)){const b=document.createElement("button");b.type="button";b.textContent=v;b.addEventListener("click",()=>{const to=v==="Evidence"?"#evidence":"#workspace";if(location.hash!==to)history.pushState(null,"",to);showView(v);});$("nav").append(b);}
 function route(){const reading=location.hash==="#evidence",open=reading||location.hash==="#workspace"&&data;$("entrance").hidden=!!open;$("studio").hidden=!open;$("nav").hidden=!data;$("clearLine").hidden=!data;if(open){render();showView(reading?"Evidence":"Workspaces");}else if(data){$("entryName").value=data.name==="Your Workspace"?"":data.name;$("entryDid").value=data.handle?"@"+data.handle:data.did||"";$("fiction").checked=data.admission.fiction;$("vague").checked=$("nonfiction").checked=data.admission.nonfiction;sync();}}
@@ -55,6 +55,35 @@ $("customForm").addEventListener("submit",e=>{e.preventDefault();if(!$("name").v
 $("add").addEventListener("click",()=>{$("addForm").hidden=false;$("rowName").focus();});
 $("cancelAdd").addEventListener("click",()=>{$("addForm").hidden=true;});
 $("addForm").addEventListener("submit",e=>{e.preventDefault();const name=$("rowName").value.trim(),spec=$("rowSpec").value.trim();if(!name||!spec)return;data.rows.push({id:crypto.randomUUID(),name,spec});save();render();e.target.reset();e.target.hidden=true;});
+// The draft file, sister-draft/1 (docs/SISTER-P2-REGISTRATION.md): what the person wrote, and nothing that looks like a result.
+const DRAFT_POINTS=200,DRAFT_BYTES=256*1024;
+function draftText(withIdentity){
+ const s=v=>typeof v==="string"?v:"";
+ const draft={format:"sister-draft/1",workspace:{id:s(data.id),name:s(data.name),source:s(data.source)},
+  reading_labels:[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean),
+  points:data.rows.map(r=>({id:s(r.id),name:s(r.name),specification:s(r.spec)}))};
+ if(withIdentity&&data.did)draft.declared_identity={did:s(data.did),handle:s(data.handle),ownership:"unauthenticated"};
+ return JSON.stringify(draft,null,1)+"\n";
+}
+const bytesOf=t=>new TextEncoder().encode(t).length;
+function draftProblem(){
+ if(!data.rows.length)return "Add a reading point to download a draft.";
+ if(data.rows.length>DRAFT_POINTS)return `A draft holds up to ${DRAFT_POINTS} reading points; this workspace has ${data.rows.length}.`;
+ const t=draftText(true);
+ if(bytesOf(t)>DRAFT_BYTES)return "This workspace is larger than a draft file may be (256 KiB).";
+ if(/\\ud[89a-f]/.test(t.replace(/\\\\/g,"")))return "A name or specification holds a damaged character. Type it again to download a draft.";
+ return "";
+}
+const draftName=()=>`sister-draft-${data.id.replace(/[^A-Za-z0-9]/g,"").slice(0,8)||"workspace"}.json`;
+function drawDraft(){const t=draftText($("withIdentity").checked);$("draftText").textContent=t;$("draftFacts").textContent=`${draftName()} · ${bytesOf(t)} bytes · exactly this text:`;}
+function closeDraft(){const why=draftProblem();$("draft").disabled=!!why;$("draftWhy").textContent=why;$("draftPanel").hidden=true;$("draft").setAttribute("aria-expanded","false");}
+$("draft").addEventListener("click",()=>{if(!$("draftPanel").hidden){closeDraft();return;}$("withIdentity").checked=false;$("identityLine").hidden=!data.did;drawDraft();$("draftPanel").hidden=false;$("draft").setAttribute("aria-expanded","true");$("draftTitle").focus();});
+$("withIdentity").addEventListener("change",drawDraft);
+$("cancelDraft").addEventListener("click",()=>{closeDraft();$("draft").focus();});
+$("saveDraft").addEventListener("click",()=>{
+ const url=URL.createObjectURL(new Blob([$("draftText").textContent],{type:"application/json"})),a=document.createElement("a");
+ a.href=url;a.download=draftName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+});
 $("back").addEventListener("click",()=>showView("Workspaces"));
 $("clear").addEventListener("click",()=>{
  try{localStorage.removeItem(key);}catch{$("entryStatus").textContent="Browser storage unavailable; clear this site's data in the browser settings.";return;}

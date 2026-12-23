@@ -43,13 +43,23 @@
 <div class="actions"><button class="primary">Apply</button><button type="button" id="cancelCustom">Cancel</button><a href="#home">Admission</a></div>
 </form>
 <p id="sourceDisplay" class="muted"></p>
-<div class="tablewrap"><table><thead><tr><th>Name</th><th>Specification</th><th>State</th><th>Observation</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="actions"><button id="add" type="button">Add reading point</button></div>
+<div class="tablewrap"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Name</th><th role="columnheader">Specification</th><th role="columnheader">State</th><th role="columnheader">Observation</th></tr></thead><tbody id="rows" role="rowgroup"></tbody></table></div>
+<div class="actions"><button id="add" type="button">Add reading point</button><button id="draft" type="button" aria-expanded="false" aria-describedby="draftWhy">Download draft</button></div>
+<p id="draftWhy" class="notice"></p>
 <form id="addForm" class="panel" hidden>
 <label class="field">Name<input id="rowName" required maxlength="160"></label>
 <label class="field">Specification<input id="rowSpec" required maxlength="1000"></label>
 <div class="actions"><button class="primary">Add draft</button><button type="button" id="cancelAdd">Cancel</button></div>
 </form>
+<section id="draftPanel" class="panel" aria-labelledby="draftTitle" hidden>
+<h2 id="draftTitle" tabindex="-1">Draft file</h2>
+<p>This file carries your questions to RLT Studio on your own machine, where you complete them. It is an unfinished draft: it holds no result.</p>
+<label class="choice" id="identityLine"><input id="withIdentity" type="checkbox"><span>Include my handle and DID<small>Left out unless you tick this. Ownership stays unauthenticated.</small></span></label>
+<p class="notice" id="draftFacts"></p>
+<pre id="draftText" class="code" tabindex="0" aria-label="Everything the file will contain"></pre>
+<p class="notice">Reading labels describe how to read a sentence. They are no evidence.</p>
+<div class="actions"><button id="saveDraft" type="button" class="primary">Save file</button><button id="cancelDraft" type="button">Cancel</button></div>
+</section>
 </section>
 <section id="evidence" hidden><h1>Evidence</h1><p class="muted">Results recorded elsewhere, with their sources.</p><div id="record" aria-live="polite"></div></section>
 <section id="other" hidden><h1 id="viewTitle"></h1><p class="muted" id="viewDescription"></p><p class="notice">This view is a preview. This site runs no checker.</p><button id="back" type="button">Your Workspace</button></section>
