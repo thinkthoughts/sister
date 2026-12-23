@@ -1,0 +1,4 @@
+backup        /var/backups/sister/before-976a951
+live files    6 match the commit, each with 5 security headers
+left alone    quantum.sister.now: identical before and after
+DEPLOYED 976a9510f668eb8cd97a475b3ee348571f19a986

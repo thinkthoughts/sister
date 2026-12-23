@@ -1,6 +1,6 @@
 # SISTER-P1 — Candidate for review
 
-2026-12-22. **Approved by Dan Hawkley subject to two wording corrections, which are applied** ([amendment 001](SISTER-P1-REGISTRATION.md#amendment-001-2026-12-22-before-the-change)). Registration: [SISTER-P1-REGISTRATION.md](SISTER-P1-REGISTRATION.md) at `86fbf6f`, committed before the implementation. The deployed commit and its live checks are recorded in the [Priority Register](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/RLT-PRIORITY-REGISTER.md).
+2026-12-22. **Approved by Dan Hawkley subject to two wording corrections, which are applied** ([amendment 001](SISTER-P1-REGISTRATION.md#amendment-001-2026-12-22-before-the-change)). Registration: [SISTER-P1-REGISTRATION.md](SISTER-P1-REGISTRATION.md) at `86fbf6f`, committed before the implementation. Deployed on 2026-12-22: [deployment record](deployments/2026-12-22/README.md).
 
 ## Result
 

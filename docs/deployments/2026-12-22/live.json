@@ -1,0 +1,58 @@
+{
+ "verdict": "INCOMPLETE",
+ "checked": "2026-12-23T02:28:31+00:00",
+ "commit": "976a9510f668eb8cd97a475b3ee348571f19a986",
+ "browser": "159.0.8154.112",
+ "checks": {
+  "files": {
+   "result": "PASS",
+   "note": {
+    "/": "ce5796edfdfbe9a1e1eef1696986e6156ba556ec411e2ab39ffcaf15e5719560",
+    "index.html": "ce5796edfdfbe9a1e1eef1696986e6156ba556ec411e2ab39ffcaf15e5719560",
+    "app.js": "68dea87bfeb57e4e9f413ce5bd3c04ecf26cb2a411d0698982ed4df98c0ddc15",
+    "records.js": "54d9fb0d285aa8f8372f75456ea52e80e90ca620f4d1d8ba6f21c6d4ef4553fb",
+    "style.css": "89f2e983ae0d060541dfc8a7b3eda7255161e1c402cadd15d22cb399024e7bcf",
+    "records/index.json": "18bb043bfac195ea817e7b83697f863170a4eed6183a547177516180ecb1c501",
+    "records/rlt-rl-001bd.json": "2d1bb4a0082919ffa6e4b85373ed39388d57714c5ea46302f6ed4b6f877b55f0"
+   }
+  },
+  "headers": {
+   "result": "PASS",
+   "note": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+   }
+  },
+  "plain http and www": {
+   "result": "PASS",
+   "note": "http redirects to https; www serves the same page and headers"
+  },
+  "quantum.sister.now": {
+   "result": "PASS",
+   "note": "page 92dd7da2cfcee14338690d016a99c82b95057560babe4aea94bdfdf18f32ef1b, last changed Thu, 17 Dec 2026 17:16:02 GMT, none of the five headers"
+  },
+  "source links": {
+   "result": "NOT_RUN",
+   "note": "this network refuses https://github.com/thinkthoughts/InfinityTwo/tree/19f30a24434deee43df8b206fbe811c46d0a37cd/RLT-RL-001BD-ACCEPTANCE/publication/2026-12-22; open it elsewhere"
+  },
+  "desktop: record": {
+   "result": "PASS",
+   "note": "complete at 1280 px, 12 stage descriptions, storage empty, 6 requests, all to sister.now"
+  },
+  "desktop: workspace": {
+   "result": "PASS",
+   "note": "enter, add, customize, reload, views, back and clear all work; no console errors"
+  },
+  "mobile: record": {
+   "result": "PASS",
+   "note": "complete at 390 px, 12 stage descriptions, storage empty, 6 requests, all to sister.now"
+  },
+  "mobile: workspace": {
+   "result": "PASS",
+   "note": "enter, add, customize, reload, views, back and clear all work; no console errors"
+  }
+ }
+}
