@@ -1,0 +1,99 @@
+{
+ "format": "sister-record/1",
+ "id": "RLT-RL-001B-D2",
+ "title": "Finite exchange trajectories in the Relational Lysis archive",
+ "claim": "The registered finite exchange calculations reproduce exactly on a second machine, and three replay engines accept every one of the 4,727 exported Lean records.",
+ "scope": [
+  "Covers the exact finite calculations that were registered, including the unit start with fractional values.",
+  "In that bounded calculation, no dependence on an infinite type or a named axiom was detected. Its link to rational arithmetic still uses the larger theory.",
+  "All three engines share Lean's type theory. One of them, the patched Nanoda build, is a sensitivity check and shares its code with another.",
+  "Whether Lean itself is free of infinitary commitments stays open, and so does the general foundational question."
+ ],
+ "expected_rejections": "One proof was exchanged on purpose. Each engine rejected exactly that one, as registered.",
+ "credit": "The archive under study is another author's work. This record implies no endorsement by that author.",
+ "text_origin": "Title, claim and scope are a written summary. Statuses, digests and commits are copied from the linked sources.",
+ "acceptance": {
+  "state": "ACCEPTED (scope-qualified)",
+  "by": "Dan Hawkley",
+  "source": "https://github.com/thinkthoughts/rlt/blob/2bfd49b211f2b2e3561eb303b06162b3179af2e7/plans/RLT-PRIORITY-REGISTER.md"
+ },
+ "run": {
+  "result": "PASS",
+  "kind": "independent",
+  "operator": "Dan Hawkley",
+  "date": "2026-12-22",
+  "checks": [
+   {
+    "id": "S01-SOURCE",
+    "outcome": "PASS",
+    "text": "checkout, accepted files, sealed evidence"
+   },
+   {
+    "id": "S02-QUOTATION",
+    "outcome": "PASS",
+    "text": "the author's comment is absent from history"
+   },
+   {
+    "id": "S03-LEAN",
+    "outcome": "PASS",
+    "text": "Lean 4.37.0-rc1; every module builds"
+   },
+   {
+    "id": "S04-EXPORTS",
+    "outcome": "PASS",
+    "text": "five exports with the registered digests"
+   },
+   {
+    "id": "S05-INVENTORY",
+    "outcome": "PASS",
+    "text": "001B inventories and cross-check as recorded"
+   },
+   {
+    "id": "S06-REPORTS",
+    "outcome": "PASS",
+    "text": "001C reports as recorded"
+   },
+   {
+    "id": "S07-FINITE",
+    "outcome": "PASS",
+    "text": "001D and 001D2 checks and faults as recorded"
+   },
+   {
+    "id": "S08-RLT-SOURCE",
+    "outcome": "PASS",
+    "text": "RLT at its pin; certificates regenerated"
+   },
+   {
+    "id": "S09-CONTROLS",
+    "outcome": "PASS",
+    "text": "21 reporting controls as recorded"
+   },
+   {
+    "id": "S10-RLT-LIBRARY",
+    "outcome": "PASS",
+    "text": "159 library proofs, models and reports as recorded"
+   },
+   {
+    "id": "S11-REPLAY",
+    "outcome": "PASS",
+    "text": "every record accepted by three engines"
+   },
+   {
+    "id": "S12-REPLAY-CONTROL",
+    "outcome": "PASS",
+    "text": "the exchanged proof rejected by three engines"
+   }
+  ]
+ },
+ "identity": {
+  "candidate": "e6cea62a198a6f485364864ce99bd822a8c86321",
+  "publication": "19f30a24434deee43df8b206fbe811c46d0a37cd",
+  "archive_sha256": "2ee3949d00f14f65e38654d124bcb68e76c99b6da834b420fc3bc1c78a656a55",
+  "manifest_sha256": "4080e2b804ed99fcf59cc392f9acc2155d8ad2329cb103781e17b8fb99bfb13a",
+  "sealed_files": 36
+ },
+ "links": {
+  "publication": "https://github.com/thinkthoughts/InfinityTwo/tree/19f30a24434deee43df8b206fbe811c46d0a37cd/RLT-RL-001BD-ACCEPTANCE/publication/2026-12-22",
+  "replay": "https://github.com/thinkthoughts/InfinityTwo/tree/19f30a24434deee43df8b206fbe811c46d0a37cd/RLT-RL-001BD-ACCEPTANCE/README.md"
+ }
+}

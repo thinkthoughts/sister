@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://public.api.bsky.app; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sister.now · Reading Level Test</title>
-<style>
-:root{color-scheme:dark;--bg:#111720;--panel:#1a222e;--line:#344052;--text:#e8edf5;--muted:#a5b1c2;--accent:#bac5ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(20px,5vw,64px)}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(27px,4vw,36px);letter-spacing:-.04em}h2{font-size:20px}small,.muted{color:var(--muted)}button,input,select{font:inherit}button{cursor:pointer;background:#293547;border:1px solid #526079;border-radius:7px;color:var(--text);padding:9px 15px}button.primary{background:#bac5ff;color:#151b2a;border-color:#bac5ff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--accent)}:focus-visible{outline:3px solid #bac5ff;outline-offset:4px}input:not([type=checkbox]){width:100%;background:var(--bg);color:var(--text);border:1px solid #526079;padding:9px;border-radius:6px}input[type=checkbox]{accent-color:#bac5ff;width:19px;height:19px;margin:5px 10px 0 0;flex:none}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;margin-bottom:15px}label.choice{display:flex;align-items:flex-start;padding:17px 0;border-bottom:1px solid var(--line);cursor:pointer}label.choice span{display:block}label.choice small{display:block;font-size:15px;margin-top:3px}label.field{display:block;margin:12px 0}label.field input{display:block;margin-top:5px}.entrance{max-width:540px;margin:7vh auto 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.layout{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px}nav{display:flex;flex-direction:column;gap:5px}nav button{text-align:left;background:transparent;border:0;color:var(--muted)}nav button[aria-current=page]{background:var(--panel);color:var(--accent)}.id{font-size:12px;overflow-wrap:anywhere;letter-spacing:.02em}.tablewrap{overflow-x:auto;margin:24px 0 12px}table{border-collapse:collapse;width:100%;min-width:510px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:13px;color:var(--muted);font-weight:600}td:first-child{color:var(--accent)}.notice{font-size:13px;color:var(--muted);margin-top:24px}.brand{font-weight:600;text-decoration:none;color:var(--text);display:inline-block;margin-bottom:22px}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr;gap:18px}nav{flex-direction:row;overflow:auto}nav button{white-space:nowrap}.entrance{margin-top:3vh}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body><main>
 <section id="entrance" class="entrance">
@@ -20,13 +19,14 @@
 <label class="choice"><input id="vague" type="checkbox" checked><span><strong>Vague</strong><small>It's dark.</small></span></label>
 <label class="choice"><input id="nonfiction" type="checkbox" checked><span><strong>Nonfiction</strong><small>Her sister is afraid.</small></span></label>
 </fieldset>
-<label class="field">Workspace ID <span class="muted">(local)</span><span id="entryId" class="id muted" style="display:block"></span></label>
+<label class="field">Workspace ID <span class="muted">(local)</span><span id="entryId" class="id muted"></span></label>
 <label class="field">Handle or DID <span class="muted">(optional)</span><input id="entryDid" maxlength="512" placeholder="@vss365.now or did:…" autocomplete="off" spellcheck="false"></label>
-<p class="id muted" id="identityHint">Handle resolution is public; it does not authenticate ownership.</p>
+<p class="id muted" id="identityHint">A handle is looked up at public.api.bsky.app, a public Bluesky service. The lookup leaves ownership unauthenticated.</p>
 <label class="field">Workspace name<input id="entryName" maxlength="160" placeholder="Your Workspace"></label>
 <div class="actions"><button id="enter" type="submit" class="primary">Specify Your Workspace →</button></div>
 <p id="entryStatus" role="status" class="notice"></p>
-<p><a href="http://127.0.0.1:8730/" target="_blank" rel="noopener noreferrer">Open private RLT Studio demo ↗</a><br><small>Requires your SSH tunnel and current Studio session.</small></p>
+<p><a href="#evidence">Read an evidence record</a></p>
+<p id="clearLine" hidden><button id="clear" type="button">Clear stored data</button></p>
 </form></div>
 </section>
 <section id="studio" hidden>
@@ -48,75 +48,16 @@
 <form id="addForm" class="panel" hidden>
 <label class="field">Name<input id="rowName" required maxlength="160"></label>
 <label class="field">Specification<input id="rowSpec" required maxlength="1000"></label>
-<div class="actions"><button class="primary">Register</button><button type="button" id="cancelAdd">Cancel</button></div>
+<div class="actions"><button class="primary">Add draft</button><button type="button" id="cancelAdd">Cancel</button></div>
 </form>
 </section>
-<section id="other" hidden><h1 id="viewTitle"></h1><p class="muted" id="viewDescription"></p><p class="notice">This view is a preview. No checker or private Studio server is connected.</p><button id="back" type="button">Your Workspace</button></section>
-<p><a href="http://127.0.0.1:8730/" target="_blank" rel="noopener noreferrer">Open private RLT Studio demo ↗</a></p>
-<p class="notice">Studio interface prototype · Local browser storage · No verification performed.</p>
+<section id="evidence" hidden><h1>Evidence</h1><p class="muted">Results recorded elsewhere, with their sources.</p><div id="record" aria-live="polite"></div></section>
+<section id="other" hidden><h1 id="viewTitle"></h1><p class="muted" id="viewDescription"></p><p class="notice">This view is a preview. This site runs no checker.</p><button id="back" type="button">Your Workspace</button></section>
+<p class="notice">Interface prototype · Your workspace stays in this browser · This site runs no checker.</p>
 <p id="status" role="status" class="notice"></p>
 </div></div></section>
-<noscript><p>JavaScript is required for the local workspace prototype.</p></noscript>
+<noscript><p>This page needs JavaScript for the local workspace and the evidence record.</p></noscript>
 </main>
-<script>
-"use strict";
-const $=id=>document.getElementById(id), key="sister.workspace.preview.v1";
-let data=null;
-try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved.id==="string"&&Array.isArray(saved.rows)&&saved.admission)data=saved;}catch{}
-const initialId=data?.id || (typeof crypto.randomUUID==="function"?crypto.randomUUID():null);
-$("entryId").textContent=initialId||"Secure browser context required";
-const views={"Workspaces":"", "Prove":"Mathematical expressions and proof discovery.", "Audit":"Proof replay, assumptions and evidence boundaries.", "Compare":"Specified correspondence and computational comparisons.", "Evidence":"Artifacts, records and reciprocal verification.", "Reading points":"Reading and writing practice.", "System":"Local software and verification backends."};
-function save(){try{localStorage.setItem(key,JSON.stringify(data));$("status").textContent=$("entryStatus").textContent="";}catch{$("status").textContent=$("entryStatus").textContent="Browser storage unavailable; changes last only for this session.";}}
-function selection(){return {fiction:$("fiction").checked,nonfiction:$("nonfiction").checked};}
-let resolving=false;
-function sync(){ $("enter").disabled=resolving||!initialId||(!$("fiction").checked&&!$("nonfiction").checked); }
-$("fiction").addEventListener("change",sync);
-$("vague").addEventListener("change",()=>{$("nonfiction").checked=$("vague").checked;sync();});
-$("nonfiction").addEventListener("change",()=>{$("vague").checked=$("nonfiction").checked;sync();});
-function render(){if(!data)return;$("workspaceName").textContent=data.name;$("workspaceId").textContent=data.id;$("didDisplay").textContent=data.did?((data.handle?"@"+data.handle+" · ":"")+data.did+" · Ownership not authenticated"):"";$("constraint").textContent=[data.admission.fiction&&"Fiction",data.admission.nonfiction&&"Vague",data.admission.nonfiction&&"Nonfiction"].filter(Boolean).join(" · ");$("sourceDisplay").textContent=data.source||"";$("rows").replaceChildren();for(const r of data.rows){const tr=document.createElement("tr");for(const v of [r.name,r.spec,"Registered","—"]){const td=document.createElement("td");td.textContent=v;tr.append(td);}$("rows").append(tr);}if(!data.rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No reading points registered.";td.className="muted";tr.append(td);$("rows").append(tr);}}
-function showView(v){$("workspace").hidden=v!=="Workspaces";$("other").hidden=v==="Workspaces";$("viewTitle").textContent=v;$("viewDescription").textContent=views[v];for(const b of $("nav").children){if(b.textContent===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}
-for(const v of Object.keys(views)){const b=document.createElement("button");b.type="button";b.textContent=v;b.addEventListener("click",()=>showView(v));$("nav").append(b);}
-function route(){const open=location.hash==="#workspace"&&data;$("entrance").hidden=!!open;$("studio").hidden=!open;if(open){render();showView("Workspaces");}else if(data){$("entryName").value=data.name==="Your Workspace"?"":data.name;$("entryDid").value=data.handle?"@"+data.handle:data.did||"";$("fiction").checked=data.admission.fiction;$("vague").checked=$("nonfiction").checked=data.admission.nonfiction;sync();}}
-async function resolveIdentity(value){
- const raw=value.trim();
- if(!raw)return {did:"",handle:""};
- if(/^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$/.test(raw))return {did:raw,handle:""};
- const handle=raw.replace(/^@/,"").toLowerCase();
- if(!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(handle)||handle.length>253)throw Error("Enter a valid handle or DID.");
- const endpoint=new URL("https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle");
- endpoint.searchParams.set("handle",handle);
- const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
- try{
- const response=await fetch(endpoint,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
- if(!response.ok)throw Error("Handle could not be resolved. Check it or enter a DID.");
- const result=await response.json();
- if(typeof result.did!=="string"||!/^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$/.test(result.did))throw Error("Invalid resolution response.");
- return {did:result.did,handle};
- }finally{clearTimeout(timer);}
-}
-$("entryForm").addEventListener("submit",async e=>{
- e.preventDefault();if(resolving||!initialId)return;
- const a=selection();if(!a.fiction&&!a.nonfiction)return;
- const name=$("entryName").value.trim()||"Your Workspace";
- const raw=$("entryDid").value;
- resolving=true;sync();$("entryStatus").textContent=raw.trim()?"Resolving identity…":"";
- try{
- const identity=await resolveIdentity(raw);
- if($("entryDid").value!==raw||$("entryName").value.trim()!==(name==="Your Workspace"?"":name)&&$("entryName").value.trim()!==name||JSON.stringify(selection())!==JSON.stringify(a))throw Error("Specification changed; submit again.");
- if(!data)data={id:initialId,name:"Your Workspace",source:"",rows:[],admission:a};
- data.admission=a;data.name=name;data.did=identity.did;data.handle=identity.handle;
- save();location.hash="workspace";route();
- }catch(err){$("entryStatus").textContent=err.name==="AbortError"?"Identity lookup timed out. Try again or enter a DID.":err.message||"Identity lookup failed.";}
- finally{resolving=false;sync();}
-});
-$("customize").addEventListener("click",()=>{const open=$("customForm").hidden;$("customForm").hidden=!open;$("customize").setAttribute("aria-expanded",String(open));if(open){$("name").value=data.name;$("source").value=data.source||"";$("name").focus();}});
-function closeCustom(){$("customForm").hidden=true;$("customize").setAttribute("aria-expanded","false");}
-$("cancelCustom").addEventListener("click",closeCustom);
-$("customForm").addEventListener("submit",e=>{e.preventDefault();if(!$("name").value.trim())return;data.name=$("name").value.trim();data.source=$("source").value.trim();save();render();closeCustom();});
-$("add").addEventListener("click",()=>{$("addForm").hidden=false;$("rowName").focus();});
-$("cancelAdd").addEventListener("click",()=>{$("addForm").hidden=true;});
-$("addForm").addEventListener("submit",e=>{e.preventDefault();const name=$("rowName").value.trim(),spec=$("rowSpec").value.trim();if(!name||!spec)return;data.rows.push({id:crypto.randomUUID(),name,spec});save();render();e.target.reset();e.target.hidden=true;});
-$("back").addEventListener("click",()=>showView("Workspaces"));
-window.addEventListener("hashchange",route);sync();route();
-</script>
+<script src="records.js"></script>
+<script src="app.js"></script>
 </body></html>
