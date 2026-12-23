@@ -1,0 +1,110 @@
+{
+ "id": "SISTER-P1",
+ "registered": "2026-12-22",
+ "controls": {
+  "I1": {
+   "case": "rebuild from the pins",
+   "required": "byte-identical to the committed record"
+  },
+  "I2": {
+   "case": "one byte changed in the archive",
+   "required": "builder refuses"
+  },
+  "I3": {
+   "case": "manifest altered and the archive repacked, with a matching archive digest",
+   "required": "builder refuses"
+  },
+  "I4": {
+   "case": "sealed file altered, missing, added, duplicated, a link, or outside the archive root",
+   "required": "builder refuses each"
+  },
+  "I5": {
+   "case": "a status edited in the committed record",
+   "required": "rebuild check fails, and the page shows no status"
+  },
+  "I6": {
+   "case": "a stage result changed to FAIL, with archive and manifest digests recomputed",
+   "required": "builder refuses: receipt and stages disagree"
+  },
+  "I7": {
+   "case": "receipt naming another candidate; missing commit; register without the acceptance",
+   "required": "builder refuses each"
+  },
+  "P1": {
+   "case": "open the page, enter, read the record",
+   "required": "requests go to the site's own origin only"
+  },
+  "P2": {
+   "case": "submit a handle, then a DID",
+   "required": "the handle makes one request, to `public.api.bsky.app`, carrying the handle alone; the DID makes none"
+  },
+  "P3": {
+   "case": "read the record without a workspace",
+   "required": "storage and cookies stay empty"
+  },
+  "P4": {
+   "case": "Clear stored data",
+   "required": "the stored workspace is gone, and the form is empty"
+  },
+  "P5": {
+   "case": "shipped files",
+   "required": "contain no loopback address"
+  },
+  "P6": {
+   "case": "record file",
+   "required": "holds no e-mail address, home path, host name or key; the published operator name is the one personal detail"
+  },
+  "P7": {
+   "case": "script injected into the page; a request to another site",
+   "required": "blocked by the content security policy"
+  },
+  "V1": {
+   "case": "the accepted record",
+   "required": "shows state, scope, result, both digests, both commits, date and operator, and \"Recorded result. This page ran no checker.\""
+  },
+  "V2": {
+   "case": "a record like O3, without independent acceptance",
+   "required": "shows `AWAITING INDEPENDENT ACCEPTANCE`; `ACCEPTED` appears nowhere"
+  },
+  "V3": {
+   "case": "a record with a failed check, like Velvet C16",
+   "required": "the FAIL and its id stand in the summary beside the result"
+  },
+  "V4": {
+   "case": "`UNSUPPORTED`, `TIMEOUT`, `NOT_RUN`, `INCOMPLETE`",
+   "required": "shown as those words"
+  },
+  "V5": {
+   "case": "a status word outside the vocabulary, an unknown field, or a link to another site",
+   "required": "record unreadable, no status shown"
+  },
+  "V6": {
+   "case": "HTML in a text field",
+   "required": "shown as text"
+  },
+  "V7": {
+   "case": "record absent; JavaScript off",
+   "required": "no status shown"
+  },
+  "V8": {
+   "case": "workspace rows, new and saved by the earlier version",
+   "required": "`Draft`; `Registered` appears nowhere on the site"
+  },
+  "V9": {
+   "case": "widths 360 and 1280",
+   "required": "no sideways page scrolling, text contrast at least 4.5:1, every control reachable by keyboard"
+  },
+  "V10": {
+   "case": "a record that claims acceptance from a developer run only",
+   "required": "record unreadable, no status shown"
+  },
+  "V11": {
+   "case": "reading labels Fiction, Vague, Nonfiction",
+   "required": "absent from the Evidence view"
+  },
+  "U1": {
+   "case": "enter, customize, add a row, reload",
+   "required": "the workspace returns with its id, name, source and rows"
+  }
+ }
+}
