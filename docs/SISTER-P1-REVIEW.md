@@ -1,8 +1,6 @@
 # SISTER-P1 — Candidate for review
 
-2026-12-22. **Developer result, awaiting Dan's review. Nothing is merged or deployed.** Registration: [SISTER-P1-REGISTRATION.md](SISTER-P1-REGISTRATION.md) at `86fbf6f`, committed before the implementation.
-
-Candidate: `11a1e5dd8aad25d30e510232a4452304c5d6e892`
+2026-12-22. **Approved by Dan Hawkley subject to two wording corrections, which are applied** ([amendment 001](SISTER-P1-REGISTRATION.md#amendment-001-2026-12-22-before-the-change)). Registration: [SISTER-P1-REGISTRATION.md](SISTER-P1-REGISTRATION.md) at `86fbf6f`, committed before the implementation. The deployed commit and its live checks are recorded in the [Priority Register](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/RLT-PRIORITY-REGISTER.md).
 
 ## Result
 
@@ -10,6 +8,7 @@ Candidate: `11a1e5dd8aad25d30e510232a4452304c5d6e892`
 |---|---|
 | Registered controls | 26 of 26 PASS ([results](SISTER-P1-results.json)) |
 | Record rebuilt from the pinned public commits | byte-identical |
+| Deployment rehearsal on a private nginx, `tests/deploy_rehearsal.sh` | PASS |
 | The page before this change | fails P5 and V8, as registered |
 | 18 altered copies of the site or builder | each caught by its named control |
 
@@ -27,7 +26,7 @@ The controls found one defect in the earlier page as well: a long workspace name
 ## Review
 
 ```sh
-git clone -b sister-p1-evidence-record https://github.com/thinkthoughts/sister && cd sister && git checkout 11a1e5dd8aad25d30e510232a4452304c5d6e892
+git clone https://github.com/thinkthoughts/sister && cd sister
 git clone -b rlt-rl-001-publication https://github.com/thinkthoughts/InfinityTwo ../InfinityTwo
 git clone -b rlt-priority-register-001 https://github.com/thinkthoughts/rlt ../rlt
 python3 -I tools/build_record.py --source ../InfinityTwo --register ../rlt --check     # RECORD_CHECK=MATCH; needs git and Python only
@@ -41,13 +40,17 @@ python3 tests/controls.py --source ../InfinityTwo --register ../rlt --browser PA
 python3 tests/bite.py --source ../InfinityTwo --register ../rlt --browser PATH         # SISTER_P1_BITE=PASS
 ```
 
-Please read the title, claim, scope and credit on the card: they are the only sentences written for this page, and no control can judge them.
+## Deployment
 
-## If you deploy it later
+`tools/deploy.py` runs on the server from a clean clone of the exact commit. `plan` shows the changes and makes none. `install` then:
 
-- Publish these six files only: `index.html`, `app.js`, `records.js`, `style.css`, `records/index.json`, `records/rlt-rl-001bd.json`. Upload them together, because the page is unstyled without its new files.
-- Have nginx send `X-Content-Type-Options: nosniff` and `Content-Security-Policy: frame-ancestors 'none'`. A page cannot set the second one for itself.
-- Keep the current `index.html` as the way back.
+1. keeps the previous files and nginx configuration in a backup folder outside the web root;
+2. writes the six site files, `index.html` last;
+3. adds one include line to the server block of sister.now, for the headers in [sister-headers.conf](../tools/sister-headers.conf);
+4. tests the configuration, reloads nginx, and compares every live file and header with the commit;
+5. compares quantum.sister.now before and after.
+
+A failed check puts the previous deployment back by itself. `rollback --backup DIR` does the same later. Use this tool for later deployments too, because it writes into the web root directly.
 
 ## Limits
 
