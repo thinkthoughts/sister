@@ -1,0 +1,39 @@
+{
+ "verdict": "PASS",
+ "browser": "159.0.8154.112",
+ "controls": {
+  "D1": {
+   "result": "PASS"
+  },
+  "D2": {
+   "result": "PASS"
+  },
+  "D3": {
+   "result": "PASS"
+  },
+  "D4": {
+   "result": "PASS"
+  },
+  "D5": {
+   "result": "PASS"
+  },
+  "D6": {
+   "result": "PASS"
+  },
+  "D7": {
+   "result": "PASS"
+  },
+  "D8": {
+   "result": "PASS"
+  },
+  "D9": {
+   "result": "PASS"
+  },
+  "D10": {
+   "result": "PASS"
+  },
+  "D11": {
+   "result": "PASS"
+  }
+ }
+}
