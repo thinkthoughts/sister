@@ -84,3 +84,12 @@ Do the checks bite? The suite is also run against the base commit's page, where 
 ## Outside this phase
 
 Contact with Studio, uploads, drafts sent to Studio, several records, accounts, hosted Studio, `rlt-rv`, OXI O4, SDK-004D, Veil and CSLib. Test records for V2 to V6 and V10 exist only inside the test program, so the site never holds an invented record.
+
+## Amendment 001, 2026-12-22, before the change
+
+Dan Hawkley approved phase 1 subject to two corrections of the card, and gave their text: a new **Claim**, and a new **Credit** that names the author of the original archive, Dr. David Swanagon. The narrative says "replay configurations" throughout.
+
+- **P6** required the operator's name to be the only personal detail. It now also allows the author's name, once, in Credit. Everything else in P6 stays.
+- **V1** also checks that the narrative says "replay configurations" and leaves the word "engine" to the recorded stage descriptions, which stay exactly as sealed.
+
+The other 24 controls are unchanged.
