@@ -1,0 +1,166 @@
+{
+ "id": "SISTER-P2",
+ "registered": "2026-12-22",
+ "controls": {
+  "B1": {
+   "step": "P2-0",
+   "case": "S01–S06 and S08 on `1ce59dd`",
+   "required": "PASS, with no stage skipped"
+  },
+  "B2": {
+   "step": "P2-0",
+   "case": "files outside the new procedure and its records",
+   "required": "byte-identical to `1ce59dd`"
+  },
+  "B3": {
+   "step": "P2-0",
+   "case": "the original procedure on `1ce59dd`",
+   "required": "fails at S07 for the stated reason, and is kept as a record"
+  },
+  "B4": {
+   "step": "P2-0",
+   "case": "the new procedure on a tree with one altered SDK file",
+   "required": "FAIL"
+  },
+  "D1": {
+   "step": "P2-A",
+   "case": "download with two points",
+   "required": "the file equals the registered example for that workspace, byte for byte"
+  },
+  "D2": {
+   "step": "P2-A",
+   "case": "text with quotes, line breaks, emoji, right-to-left text and HTML",
+   "required": "returns unchanged when read back"
+  },
+  "D3": {
+   "step": "P2-A",
+   "case": "handle resolved, box left empty",
+   "required": "the file holds neither handle nor DID, and the preview agrees"
+  },
+  "D4": {
+   "step": "P2-A",
+   "case": "box ticked",
+   "required": "identity is present and marked `unauthenticated`"
+  },
+  "D5": {
+   "step": "P2-A",
+   "case": "preview",
+   "required": "lists every value in the file"
+  },
+  "D6": {
+   "step": "P2-A",
+   "case": "download",
+   "required": "makes no network request and leaves stored data as it was"
+  },
+  "D7": {
+   "step": "P2-A",
+   "case": "no points, or more than the limits",
+   "required": "the button explains why it is unavailable"
+  },
+  "D8": {
+   "step": "P2-A",
+   "case": "file name",
+   "required": "made of letters, digits and hyphens only, whatever the workspace is called"
+  },
+  "D9": {
+   "step": "P2-A",
+   "case": "Evidence view and all 26 phase 1 controls",
+   "required": "still pass; the record file is byte-identical"
+  },
+  "D10": {
+   "step": "P2-A",
+   "case": "workspace table at 360 px",
+   "required": "all four columns readable without sideways scrolling"
+  },
+  "T1": {
+   "step": "P2-B",
+   "case": "registered example",
+   "required": "shown in full; the chosen point fills title and question; \"Still needed\" lists the four gaps"
+  },
+  "T2": {
+   "step": "P2-B",
+   "case": "registering without completing it",
+   "required": "refused by the existing validator; no workspace exists afterwards"
+  },
+  "T3": {
+   "step": "P2-B",
+   "case": "each single gap left open",
+   "required": "refused each time"
+  },
+  "T4": {
+   "step": "P2-B",
+   "case": "the same draft completed by hand",
+   "required": "registers, and the workspace equals one registered from that text directly"
+  },
+  "T5": {
+   "step": "P2-B",
+   "case": "a draft with `status`, `result`, `verdict`, `accepted`, `command`, `path` or `backend`, at any level",
+   "required": "unreadable"
+  },
+  "T6": {
+   "step": "P2-B",
+   "case": "duplicate keys, a wrong format label, invalid UTF-8, oversized file, too many points, wrong types, deep nesting",
+   "required": "unreadable each time, with a stable error code"
+  },
+  "T7": {
+   "step": "P2-B",
+   "case": "one byte changed after download",
+   "required": "a different SHA-256 is shown, and the page explains that it identifies the bytes only"
+  },
+  "T8": {
+   "step": "P2-B",
+   "case": "HTML, scripts and control characters in every text field",
+   "required": "shown as text"
+  },
+  "T9": {
+   "step": "P2-B",
+   "case": "import",
+   "required": "starts no job, uses no checker, writes no workspace and makes no outside request"
+  },
+  "T10": {
+   "step": "P2-B",
+   "case": "request from another origin, or without the session key",
+   "required": "refused, as for every request"
+  },
+  "T11": {
+   "step": "P2-B",
+   "case": "declared identity present",
+   "required": "shown as unauthenticated, and absent from the operator field and the registration"
+  },
+  "T12": {
+   "step": "P2-B",
+   "case": "reading labels",
+   "required": "shown at import, absent from the registration"
+  },
+  "T13": {
+   "step": "P2-B",
+   "case": "existing Studio suites and the P2-0 procedure, with its base moved to the candidate",
+   "required": "PASS"
+  },
+  "E1": {
+   "step": "end to end",
+   "case": "a point written on sister.now, downloaded, imported, completed, executed with consent, frozen and replayed",
+   "required": "the result comes from the pinned kernel; sister.now still says `Draft`"
+  },
+  "E2": {
+   "step": "end to end",
+   "case": "the same for a false statement",
+   "required": "the refusal or failure is shown, and nowhere becomes a pass"
+  },
+  "B5": {
+   "step": "P2-0",
+   "case": "a separate checker, which uses neither the SDK nor Studio, compares the candidate with the accepted pin: Git trees, file contents, Studio's dependency line, the built wheels and the installed packages",
+   "required": "all equal"
+  },
+  "B6": {
+   "step": "P2-0",
+   "case": "one changed SDK byte in the checkout, in the wheel, or in the installation; an added SDK file; a changed dependency line",
+   "required": "the checker refuses each"
+  },
+  "D11": {
+   "step": "P2-A",
+   "case": "reading labels in the draft file",
+   "required": "stand in their own field; no field of the file or word of the panel presents them, or the draft, as registered or verified"
+  }
+ }
+}

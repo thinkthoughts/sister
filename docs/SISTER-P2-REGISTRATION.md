@@ -1,6 +1,6 @@
 # SISTER-P2 — Hand a draft from sister.now to Studio: registration for review
 
-Prepared 2026-12-22. **State: PROPOSED, for Dan's review. No code is written.** Phase 2 of the [integration roadmap](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/SISTER-STUDIO-INTEGRATION-ROADMAP.md). It takes effect when Dan approves it; later changes are logged as amendments.
+Prepared 2026-12-22. **State: APPROVED by Dan Hawkley on 2026-12-22, with conditions ([amendment 001](#amendment-001-2026-12-22-approval-and-conditions)). Registered before any code.** Phase 2 of the [integration roadmap](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/SISTER-STUDIO-INTEGRATION-ROADMAP.md).
 
 ## Aim
 
@@ -140,3 +140,29 @@ Sending results from Studio back to sister.now (phase 3), several evidence recor
 2. **Choose the order.** Suggested: P2-0 joins the VPS queue after O3 and F1, and P2-A is built meanwhile and held undeployed until P2-B is accepted, so the public page never offers a file that nothing opens.
 3. **Confirm that identity is left out by default** and reading labels stay out of the registration.
 4. **Confirm D10**, a small layout correction that is separate from the handoff.
+
+## Amendment 001, 2026-12-22: approval and conditions
+
+Committed before any code. The text above stands, with these changes.
+
+| Dan's condition | Effect |
+|---|---|
+| 1. Updated Studio procedure; dev1 record preserved | P2-0 approved. The dev1 procedure and its acceptance record must stay byte-identical (B2) |
+| 2. Build P2-A while acceptance proceeds; keep it undeployed until P2-B is accepted | P2-A stays on its branch. The remark about P2-A going live first is withdrawn |
+| 3. Handles and DIDs excluded by default; reading labels apart from registration and verification status | D3, D4, T11 and T12 as proposed. D11 is added |
+| 4. Mobile table correction | D10 approved |
+| 5. Accepted SDK pin preserved and independently checked | B5 and B6 are added; both also apply to every later Studio candidate |
+
+**Base of P2-0.** Work starts from `5b8a95e3541be478cee18e3a52305681daa41641`, which adds only the O2 acceptance records to `1ce59dd`. The code is the same, and the procedure can then check those records.
+
+**Accepted SDK pin:** `rlt-sdk` 0.1.0.dev5, directory `sdk/` with Git tree `b891b732f38908e7a93205c196e2c1a8d0fdbe64`, unchanged from the SDK-004C acceptance at `59a69fb` through O2. RLT-RV: `src/` with tree `94988075c43424a2ec94e2d0c10222d6da340319`, as accepted under O2.
+
+| Id | Case | Required result |
+|---|---|---|
+| B5 | a separate checker, which uses neither the SDK nor Studio, compares the candidate with the accepted pin: Git trees, file contents, Studio's dependency line, the built wheels and the installed packages | all equal |
+| B6 | one changed SDK byte in the checkout, in the wheel, or in the installation; an added SDK file; a changed dependency line | the checker refuses each |
+| D11 | reading labels in the draft file | stand in their own field; no field of the file or word of the panel presents them, or the draft, as registered or verified |
+
+**Example for D1 and T1:** [example-workspace.json](../tests/p2/example-workspace.json) as stored by the page, and [example-draft.json](../tests/p2/example-draft.json) as the file it must produce. The file is `JSON.stringify` with an indent of one space and a final line break. Its name is `sister-draft-` followed by the first eight characters of the workspace id and `.json`.
+
+**Stop line:** a P2-0 procedure ready for its independent run, and a reviewable P2-A candidate. P2-B waits for P2-0's acceptance. Deployment and phase 3 are outside it.

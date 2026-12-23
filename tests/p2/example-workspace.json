@@ -1,0 +1,23 @@
+{
+ "id": "3f0c2b7e-5d41-4c0a-9a67-1b2c3d4e5f60",
+ "name": "Prime factors",
+ "source": "doi:10.0000/example",
+ "rows": [
+  {
+   "id": "8a1d6c52-0b7f-4f3e-8c11-2a3b4c5d6e7f",
+   "name": "Thirty",
+   "spec": "Is 30 the product of 2, 3 and 5?"
+  },
+  {
+   "id": "c4e9f013-6a2b-4d58-b7e6-9f8a7b6c5d4e",
+   "name": "Größe “x” 🛹",
+   "spec": "<b>not bold</b> \\ \"quoted\" · שלום"
+  }
+ ],
+ "admission": {
+  "fiction": false,
+  "nonfiction": true
+ },
+ "did": "did:plc:exampleexample",
+ "handle": "example.test"
+}
