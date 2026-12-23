@@ -2,15 +2,15 @@
  "format": "sister-record/1",
  "id": "RLT-RL-001B-D2",
  "title": "Finite exchange trajectories in the Relational Lysis archive",
- "claim": "The registered finite exchange calculations reproduce exactly on a second machine, and three replay engines accept every one of the 4,727 exported Lean records.",
+ "claim": "The registered finite exchange calculations reproduce exactly on a second machine. All 4,727 exported Lean records were accepted by three replay configurations: OxiLean, pinned Nanoda and patched Nanoda.",
  "scope": [
   "Covers the exact finite calculations that were registered, including the unit start with fractional values.",
   "In that bounded calculation, no dependence on an infinite type or a named axiom was detected. Its link to rational arithmetic still uses the larger theory.",
-  "All three engines share Lean's type theory. One of them, the patched Nanoda build, is a sensitivity check and shares its code with another.",
+  "All three replay configurations share Lean's type theory. One of them, the patched Nanoda build, is a sensitivity check and shares its code with another.",
   "Whether Lean itself is free of infinitary commitments stays open, and so does the general foundational question."
  ],
- "expected_rejections": "One proof was exchanged on purpose. Each engine rejected exactly that one, as registered.",
- "credit": "The archive under study is another author's work. This record implies no endorsement by that author.",
+ "expected_rejections": "One proof was exchanged on purpose. Each replay configuration rejected exactly that one, as registered.",
+ "credit": "The original Relational Lysis validation archive is the work of Dr. David Swanagon. RLT conducted the supplementary formalization and independent verification. No endorsement by the original author is implied.",
  "text_origin": "Title, claim and scope are a written summary. Statuses, digests and commits are copied from the linked sources.",
  "acceptance": {
   "state": "ACCEPTED (scope-qualified)",

@@ -238,9 +238,10 @@ def P5():
 @control
 def P6():
     t = "".join((SITE / "records" / f).read_text() for f in ["index.json", "rlt-rl-001bd.json"])
-    for bad in [r"[\w.+-]+@[\w-]+\.\w+", r"/(home|root|Users|srv|tmp)/", r"srv\d+", r"PRIVATE KEY|gh[pousr]_|Bearer", r"Swanagon"]:
+    for bad in [r"[\w.+-]+@[\w-]+\.\w+", r"/(home|root|Users|srv|tmp)/", r"srv\d+", r"PRIVATE KEY|gh[pousr]_|Bearer"]:
         assert not re.search(bad, t), bad
     assert set(re.findall(r'"(?:by|operator)": "([^"]+)"', t)) == {"Dan Hawkley"}
+    assert t.count("Swanagon") == 1 == REAL["credit"].count("Dr. David Swanagon"), "the author is named once, in Credit"
 
 
 @control
@@ -260,6 +261,7 @@ def V1():
         t = s.record(); i = REAL["identity"]
         for w in ["ACCEPTED (scope-qualified)", NOTE, "PASS · 12 of 12 checks PASS", "Independent replay on a separate machine", "2026-12-22", "Dan Hawkley", i["candidate"], i["publication"], i["archive_sha256"], i["manifest_sha256"], *REAL["scope"], REAL["claim"], REAL["credit"]]:
             assert w in t, w
+        told = json.dumps({k: v for k, v in REAL.items() if k != "run"}); assert "engine" not in told.lower() and told.lower().count("replay configuration") == 3
         s.page.click("summary"); u = s.page.inner_text("#record details"); assert all(f"{c['id']}: {c['outcome']}. {c['text']}" in u for c in REAL["run"]["checks"])
         assert [a.get_attribute("href") for a in s.page.locator("#record a").all()] == [REAL["acceptance"]["source"], REAL["links"]["publication"], REAL["links"]["replay"]]
 
