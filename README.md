@@ -9,3 +9,4 @@ sister.now
 - [EquaCert: quantum circuit completeness in Agda and Lean (arXiv:2612.27300)](docs/research/arxiv-2612.27300.md)
 - [Qatlib: containing quantum algorithm error propagation (arXiv:2612.13173)](docs/research/arxiv-2612.13173.md)
 - [PauliVerify: approximate quantum compilation verification (arXiv:2612.13462)](docs/research/arxiv-2612.13462.md)
+- [FeMoco: formally verified quantum phase estimation (arXiv:2612.41007)](docs/research/arxiv-2612.41007.md)
