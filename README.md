@@ -7,3 +7,4 @@ sister.now
 - [Classical verification beyond the polynomial hierarchy (arXiv:2610.37635)](docs/research/arxiv-2610.37635.md)
 - [Two-stage continuous-variable state verification (arXiv:2611.37195)](docs/research/arxiv-2611.37195.md)
 - [EquaCert: quantum circuit completeness in Agda and Lean (arXiv:2612.27300)](docs/research/arxiv-2612.27300.md)
+- [Qatlib: containing quantum algorithm error propagation (arXiv:2612.13173)](docs/research/arxiv-2612.13173.md)
