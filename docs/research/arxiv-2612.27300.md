@@ -18,3 +18,20 @@ Recommended priority: high for artifact intake and an independently registered r
 **Epistemic boundary:** Acceptance by a proof assistant certifies a formal statement under its dependencies. Correspondence to the published claim, independent replay, and negative-control effectiveness are separate evidential obligations. No RLT VERIFIED_PASS verdict is claimed.
 
 The linked social discussion (including AI-generated commentary) is outreach context, not proof or experimental evidence.
+
+## Public discussion refinement — 2026-12-26
+
+The [initial X discussion](https://x.com/Precedent_Vice/status/2136791389287678059) led to a Grok-generated conceptual diagram, refined through two corrections. The final wording is recorded here as research discussion, not as an EquaCert result or a normative change to RLT-RV.
+
+**Cross-kernel agreement does not by itself establish semantic equivalence.**
+
+| Proposed evidence obligation | Meaning |
+| --- | --- |
+| Statement correspondence | Establish an explicit correspondence between the meanings of the statements and disclose differences. Identical syntax or form is not required. |
+| Dependency identity | Identify, pin, and audit each proof's actual dependencies, including axioms or postulates. Dependencies need not be identical across kernels. |
+| Independent replay | Replay the specified proof artifacts using the pinned checkers and toolchains, with the independence and scope documented. |
+| Registered negative controls | Pre-register altered or non-corresponding cases and expected outcomes; verify that the relevant checks reject them. |
+
+A replay verdict is scoped to the registered obligations and evidence. Passing negative controls demonstrates rejection of those tested cases, not universal detection of every possible discrepancy. Semantic correspondence needs its own justification, which may include a formally checked translation or bridge theorem when feasible.
+
+The final diagram is an AI-generated conceptual illustration only. No archive intake, cross-system equivalence proof, or RLT acceptance run has yet been performed. The original X link above is the thread reference; individual follow-up post URLs were not supplied.
