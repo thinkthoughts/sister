@@ -37,3 +37,7 @@ The [initial X discussion](https://x.com/Precedent_Vice/status/21367913892876780
 A replay verdict is scoped to the registered obligations and evidence. Passing negative controls demonstrates rejection of those tested cases, not universal detection of every possible discrepancy. Semantic correspondence needs its own justification, which may include a formally checked translation or bridge theorem when feasible.
 
 The final diagram is an AI-generated conceptual illustration only. No archive intake, cross-system equivalence proof, or RLT acceptance run has yet been performed. The original X link above is the thread reference; individual follow-up post URLs were not supplied.
+
+## Research progress — 2026-12-27
+
+[RLT-EQUACERT-001A Stage 1 developer report](https://github.com/thinkthoughts/EquaCert/blob/d0949fff1ca268847ab4cd1c56e6e5f4f23389fa/research/rlt-equacert-001a/amendments/stage1/STAGE-1-REPORT.md): 36 PASS, 1 UNSUPPORTED, 1 NOT_RUN across 38 checks, awaiting independent acceptance as recorded in that report. This is a developer result, not a VERIFIED_PASS or a formal cross-system semantic equivalence proof. The report documents its scope and deviations; earlier text above preserves the initial outreach record.

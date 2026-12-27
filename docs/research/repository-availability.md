@@ -1,6 +1,6 @@
 # Repository availability — Quantum Sister outreach
 
-Reviewed: 2026-12-27. These are source-intake records, not build or verification results. Six paper-specific forks have since been created by Dan and their upstream identities have been checked.
+Reviewed: 2026-12-27. These are source-intake records, not build or verification results. Seven paper-specific forks have since been created by Dan and their upstream identities have been checked.
 
 | arXiv | Public code or artifact located | Scope | RLT fork |
 |---|---|---|---|
@@ -16,8 +16,9 @@ Reviewed: 2026-12-27. These are source-intake records, not build or verification
 | 2612.13595 | None confirmed | Public repository not located | — |
 | 2612.04231 | [LuWu_Quantum_Compiler](https://github.com/ZhangTao1999/LuWu_Quantum_Compiler) | Paper-linked implementation and benchmarks | [Fork](https://github.com/thinkthoughts/LuWu_Quantum_Compiler) |
 | 2610.30216 | [Lean-QuantumAlg](https://github.com/QudeLeap/Lean-QuantumAlg) | Paper-linked Lean library | [Fork](https://github.com/thinkthoughts/Lean-QuantumAlg) |
+| 2611.09822 | [formal-quantum-computation](https://github.com/google-deepmind/formal-quantum-computation) | Paper-linked library; discovered programs on the discoveries branch | [Fork](https://github.com/thinkthoughts/formal-quantum-computation) |
 
-All seven GitHub repository identities were checked. For the six paper-specific forks, GitHub reports fork=true and the expected parent and source repository. The related FeMoco library is not listed as an RLT fork. Add future fork links only after confirming identity and upstream relationship. Check licensing and scope before new forks or artifact redistribution. No claim is made that unlocated repositories do not exist.
+All seven distinct upstream GitHub repository identities were checked. For the seven paper-specific forks, GitHub reports fork=true and the expected parent and source repository. The FeMoco row identifies the same upstream library as a related dependency, not a complete FeMoco artifact. Add future fork links only after confirming identity and upstream relationship. Check licensing and scope before new forks or artifact redistribution. No claim is made that unlocated repositories do not exist.
 
 ## Research intake policy
 
