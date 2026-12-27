@@ -6,7 +6,8 @@ Status: exploratory lead; independent RLT verification proposed, not performed.
 - **Paper:** Lei Zhang, Mingrui Jing, Yusheng Zhao, Jiahong Liu and Xin Wang, *Lean-QuantumAlg: A Framework for AI Agents to Produce Quantum Algorithms that Humans Can Trust*, arXiv:2610.30216 (2026-10-21).
 - **Source:** https://arxiv.org/abs/2610.30216
 - **Repository:** https://github.com/QudeLeap/Lean-QuantumAlg (README cites this paper; Apache-2.0 license recorded by GitHub).
-- **Public social discussion:** None required; direct outreach proposed.
+- **RLT fork:** https://github.com/thinkthoughts/Lean-QuantumAlg (GitHub parent and source confirmed).
+- **Public social discussion:** None required; direct outreach sent 2026-12-27.
 - **Related projects:** [quantum.sister.now](https://quantum.sister.now/), [RLT-RV](https://github.com/thinkthoughts/rlt-rv).
 
 ## Connection to reciprocal verification
