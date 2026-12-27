@@ -1,7 +1,7 @@
 # Research lead — arXiv:2611.09822
 
 Recorded: 2026-12-27  
-Status: exploratory lead; independent RLT verification proposed, not performed. Outreach pending confirmation of sending.
+Status: exploratory lead; independent RLT verification proposed, not performed. Outreach invitation sent 2026-12-27; awaiting reply.
 
 - **Paper:** Sergey Shirobokov, Ben Jaderberg, Katerina Hristova et al., *Discovering formally verified quantum programs with AI*, arXiv:2611.09822.
 - **Source:** https://arxiv.org/abs/2611.09822
@@ -21,4 +21,4 @@ Select one discovered program; pin the source, spec, cost model and toolchain; a
 
 The X exchange distinguished proof validity, specification correspondence, resource guarantees and empirical quantum advantage. Axiom audits identify foundational assumptions; hashes and audits do not establish their truth. Resource guarantees are scoped to the registered cost model. Empirical advantage requires reproducible results against a matched classical baseline. The AI-generated diagram and subsequent textual corrections are conceptual discussion only, not an acceptance record.
 
-The outreach invitation proposes independent work on public artifacts without requiring author time or immediate collaboration.
+The outreach invitation sent to the corresponding authors proposes independent work on public artifacts without requiring author time or immediate collaboration.
