@@ -13,3 +13,4 @@ sister.now
 - [QEDIA: quantum program verification in Lean (arXiv:2610.17708)](docs/research/arxiv-2610.17708.md)
 - [BB84: quantum cryptography and autoformalization in Lean (arXiv:2610.17286)](docs/research/arxiv-2610.17286.md)
 - [QSV: experimentally certifiable quantum advantage (arXiv:2612.13595)](docs/research/arxiv-2612.13595.md)
+- [LuWu: scalable quantum circuit optimizer (arXiv:2612.04231)](docs/research/arxiv-2612.04231.md)
