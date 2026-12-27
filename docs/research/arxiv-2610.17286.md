@@ -4,6 +4,7 @@ Recorded: 2026-12-26
 Status: exploratory lead; independent RLT replay proposed, not performed.
 
 - **Paper:** Maor Ben Shahar, Jonathan Morag, Dirk Englund and Kfir Sulimany, *Quantum Cryptography and Autoformalization in Lean*, arXiv:2610.17286v1 (2026-10-12).
+- **Repository:** https://github.com/maorbenshahar/QCryptLean (linked by the coauthor's project announcement: https://kfirsuli.github.io/news/2026-machine-verified-qkd/).
 - **Source:** https://arxiv.org/abs/2610.17286
 - **Public discussion:** https://x.com/Precedent_Vice/status/2137024207343235337
 - **Related projects:** [quantum.sister.now](https://quantum.sister.now/), [RLT-RV](https://github.com/thinkthoughts/rlt-rv).

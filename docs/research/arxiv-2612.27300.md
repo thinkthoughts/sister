@@ -4,6 +4,8 @@ Recorded: 2026-12-26
 Status: exploratory lead; independent RLT replay is proposed, not performed.
 
 - **Paper:** Xiaoning Bian, Sarah Meng Li, John van de Wetering, and Yuan Feng, *EquaCert: Verifying Completeness Results for Quantum Circuits in Agda*, arXiv:2612.27300v1 (2026-12-16).
+- **Repository:** https://github.com/qc-outreach/EquaCert (README explicitly links the paper and proof guides).
+- **Paper-listed proof archive:** https://doi.org/10.5281/zenodo.24562505 (archive not independently retrieved).
 - **Source:** https://arxiv.org/abs/2612.27300
 - **Proof and code archive (reported in the paper):** https://doi.org/10.5281/zenodo.24562505 (version 1.0.0).
 - **Initial public comment (user-supplied link):** https://x.com/Precedent_Vice/status/2136791389287678059
