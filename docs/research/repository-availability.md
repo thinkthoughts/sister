@@ -1,6 +1,6 @@
 # Repository availability — Quantum Sister outreach
 
-Reviewed: 2026-12-26. These are source-intake records, not build or verification results. Five paper-specific forks have since been created by Dan and their upstream identities have been checked.
+Reviewed: 2026-12-27. These are source-intake records, not build or verification results. Five paper-specific forks have since been created by Dan and their upstream identities have been checked.
 
 | arXiv | Public code or artifact located | Scope | RLT fork |
 |---|---|---|---|
@@ -15,8 +15,9 @@ Reviewed: 2026-12-26. These are source-intake records, not build or verification
 | 2610.17286 | [QCryptLean](https://github.com/maorbenshahar/QCryptLean) | Linked by coauthor's [project announcement](https://kfirsuli.github.io/news/2026-machine-verified-qkd/) | [Fork](https://github.com/thinkthoughts/QCryptLean) |
 | 2612.13595 | None confirmed | Public repository not located | — |
 | 2612.04231 | [LuWu_Quantum_Compiler](https://github.com/ZhangTao1999/LuWu_Quantum_Compiler) | Paper-linked implementation and benchmarks | [Fork](https://github.com/thinkthoughts/LuWu_Quantum_Compiler) |
+| 2610.30216 | [Lean-QuantumAlg](https://github.com/QudeLeap/Lean-QuantumAlg) | Paper-linked Lean library; no RLT fork confirmed | — |
 
-All six GitHub repository identities were checked. For the five paper-specific forks, GitHub reports fork=true and the expected parent and source repository. The related FeMoco library is not listed as an RLT fork. Add future fork links only after confirming identity and upstream relationship. Check licensing and scope before new forks or artifact redistribution. No claim is made that unlocated repositories do not exist.
+All seven GitHub repository identities were checked. For the five paper-specific forks, GitHub reports fork=true and the expected parent and source repository. The related FeMoco library is not listed as an RLT fork. Add future fork links only after confirming identity and upstream relationship. Check licensing and scope before new forks or artifact redistribution. No claim is made that unlocated repositories do not exist.
 
 ## Research intake policy
 
