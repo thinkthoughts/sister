@@ -1,6 +1,6 @@
 # Research release — Quantum Topology in Lean
 
-Recorded: 2026-12-28. Status: roadmap proposed; outreach pending. This is a research release, not an arXiv entry.
+Recorded: 2026-12-28. Status: roadmap proposed; outreach invitation sent to David Jordan and Shayne Longpre on 2026-12-28; awaiting reply. This is a research release, not an arXiv entry.
 
 - **Maintainers:** David Jordan and Shayne Longpre.
 - **Announcement:** https://www.anthropic.com/research/tools-for-a-golden-library (2026-12-23).
