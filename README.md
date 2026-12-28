@@ -17,3 +17,4 @@ sister.now
 - [Lean-QuantumAlg: trustworthy AI-assisted quantum algorithms (arXiv:2610.30216)](docs/research/arxiv-2610.30216.md)
 - [AI-discovered formally verified quantum programs (arXiv:2611.09822)](docs/research/arxiv-2611.09822.md)
 - [QECLean: specifying and verifying quantum error-correcting codes (arXiv:2611.21236)](docs/research/arxiv-2611.21236.md)
+- [Quantum Topology in Lean (research release, 2026-12-23)](docs/research/quantum-topology-2026-12-23.md)

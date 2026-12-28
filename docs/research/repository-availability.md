@@ -1,8 +1,8 @@
 # Repository availability — Quantum Sister outreach
 
-Reviewed: 2026-12-27. These are source-intake records, not build or verification results. Eight RLT forks are recorded, including the QECLean companion fork; their upstream identities have been checked.
+Reviewed: 2026-12-27. These are source-intake records, not build or verification results. Nine RLT forks are recorded, including the QECLean companion fork; their upstream identities have been checked.
 
-| arXiv | Public code or artifact located | Scope | RLT fork |
+| Paper / release | Public code or artifact located | Scope | RLT fork |
 |---|---|---|---|
 | 2612.16272 | None confirmed | Theory paper; public repository not located | — |
 | 2610.37635 | None confirmed | Theory paper; public repository not located | — |
@@ -18,8 +18,9 @@ Reviewed: 2026-12-27. These are source-intake records, not build or verification
 | 2610.30216 | [Lean-QuantumAlg](https://github.com/QudeLeap/Lean-QuantumAlg) | Paper-linked Lean library | [Fork](https://github.com/thinkthoughts/Lean-QuantumAlg) |
 | 2611.09822 | [formal-quantum-computation](https://github.com/google-deepmind/formal-quantum-computation) | Paper-linked library; discovered programs on the discoveries branch | [Fork](https://github.com/thinkthoughts/formal-quantum-computation) |
 | 2611.21236 | [QECLean](https://github.com/QECLean/QECLean), [bb-distance-lean](https://github.com/QECLean/bb-distance-lean) | Main paper library and companion proof artifacts; existing RLT base-complex research | [Companion fork](https://github.com/thinkthoughts/bb-distance-lean) |
+| Quantum Topology in Lean (2026-12-23) | [quantum-topology](https://github.com/formal-math-library/quantum-topology) | Research release; [bounded roadmap](https://github.com/thinkthoughts/quantum-topology/blob/e0e039ccfc308dedba60aa15e924b7b2c2702495/research/RLT-QTOP-001A/ROADMAP.md) proposed, NOT_RUN | [Fork](https://github.com/thinkthoughts/quantum-topology) |
 
-The seven previously recorded upstream GitHub repository identities were checked; QECLean is linked by the paper and current upstream README, and GitHub confirms the companion fork identity. For the eight RLT forks, GitHub reports the expected upstream relationship. The FeMoco row identifies the same upstream library as a related dependency, not a complete FeMoco artifact. Add future fork links only after confirming identity and upstream relationship. Check licensing and scope before new forks or artifact redistribution. No claim is made that unlocated repositories do not exist.
+The seven previously recorded upstream GitHub repository identities were checked; QECLean is linked by the paper and current upstream README, and GitHub confirms the companion fork identity. For the nine RLT forks, including quantum-topology, GitHub reports the expected upstream relationship. The FeMoco row identifies the same upstream library as a related dependency, not a complete FeMoco artifact. Add future fork links only after confirming identity and upstream relationship. Check licensing and scope before new forks or artifact redistribution. No claim is made that unlocated repositories do not exist.
 
 ## Research intake policy
 
