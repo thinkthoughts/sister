@@ -1,7 +1,7 @@
 # Research lead — arXiv:2611.21236 (QECLean)
 
 Recorded: 2026-12-27  
-Status: existing RLT research; outreach invitation pending confirmation of sending.
+Status: existing RLT research; outreach invitation sent 2026-12-27; awaiting reply.
 
 - **Paper:** Stavan Jain, Nithin Raveendran and Aws Albarghouthi, *Specifying & Verifying Quantum Error-Correcting Codes*, arXiv:2611.21236.
 - **Source:** https://arxiv.org/abs/2611.21236
@@ -19,4 +19,4 @@ The exact minimum, other sector, and the full 360-qubit distance-24 theorem are 
 
 ## Outreach
 
-Share the existing accepted reports with the authors, without asking for immediate time commitment. Future extension requires a new registered scope and independent acceptance procedure.
+The invitation was sent to Stavan Jain, sharing the existing accepted reports without asking for immediate time commitment. Future extension requires a new registered scope and independent acceptance procedure.
