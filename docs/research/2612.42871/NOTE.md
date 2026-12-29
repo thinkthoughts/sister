@@ -33,7 +33,7 @@ The result below certifies an implication from these premises. In particular, ne
 
 For context, put $q=1/(n+1)$ and $\theta=\pi n\varphi$. If $J$ is geometrically distributed on the positive integers with parameter $q$, then
 
-$$\mathbb E[\sin^2(J\theta)]=\frac{1}{2}\left(1-\operatorname{Re}\frac{q e^{2i\theta}}{1-(1-q)e^{2i\theta}}\right)
+$$\mathbb E[\sin^2(J\theta)]=\frac{1}{2}\left(1-\Re\left(\frac{q e^{2i\theta}}{1-(1-q)e^{2i\theta}}\right)\right)
 =\frac{(2-q)\sin^2\theta}{q^2+4(1-q)\sin^2\theta}.$$
 
 Here the first equality follows from summing the absolutely convergent geometric series. Substituting $q$ gives A2. This calculation concerns the stipulated trial law, not the transition-level implementation.
