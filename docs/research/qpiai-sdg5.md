@@ -1,6 +1,6 @@
 # QpiAI and Curie Collective — SDG 5 strategic outreach
 
-Recorded: 2026-12-29. **Status:** prospective strategic outreach; no invitation confirmed sent and no collaboration or endorsement established.
+Recorded: 2026-12-29. **Status:** Awaiting reply; LinkedIn message sent to Akansha Aggarwal on 2026-12-29 (reported by Dan Hawkley). No collaboration or endorsement established.
 
 [Akansha Aggarwal](https://www.linkedin.com/in/leadtochangeakansha/) identifies herself as General Manager & Head of Enterprise, Americas at QpiAI and announced joining Curie Collective as one of its Founding 100, emphasizing women's participation in deciding research priorities and advancing women's health. Source: public LinkedIn announcement supplied by Dan Hawkley. This is a stated commitment, not an independently measured outcome. Curie Collective is separate from QpiAI and RLT; no institutional relationship inferred.
 
