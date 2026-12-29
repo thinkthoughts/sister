@@ -6,7 +6,7 @@
 - **Infographic:** [AI-generated conceptual illustration](2612.42871/infographic.webp) (quadratic runtime means expected time).
 - **RLT research:** [RLT-QFA-NOTE-001, v1](2612.42871/NOTE.md) · [Exact-arithmetic checker](2612.42871/check_parameters.py) · [Exploratory run](2612.42871/check_parameters.txt).
 - **Repository:** No paper-associated public repository confirmed as of 2026-12-29.
-- **Outreach:** Pending; invitation not confirmed sent.
+- **Outreach:** Awaiting reply; invitation sent on 2026-12-29 (reported by Dan Hawkley).
 
 ## Scope
 
