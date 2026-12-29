@@ -26,3 +26,13 @@ The seven previously recorded upstream GitHub repository identities were checked
 ## Research intake policy
 
 Keep fork default branches unchanged until a concrete research task is selected. Existing per-paper research records describe proposed scopes; these are not registrations or acceptance claims. When work is approved, use a dedicated RLT research branch, pin the upstream commit and toolchain, register one claim and its correspondence, replay or formalization procedure, dependency audit, registered negative controls and independent acceptance gate before implementation. Fork creation itself is not evidence of author participation or verification.
+
+## QpiAI intake (2026-12-29)
+
+| Research lead | Related platform | RLT research / fork |
+|---|---|---|
+| [2612.40595](arxiv-2612.40595.md) | [quantum-sdk](https://github.com/qpiai/quantum-sdk); not confirmed paper-specific | [Fork](https://github.com/thinkthoughts/quantum-sdk), RLT-QPI-001A registered |
+| [2610.08185](arxiv-2610.08185.md) | Same platform; primary paper source lock pending | Same fork, RLT-QPI-002A registered, source gated |
+| [Strategic SDG 5 outreach](qpiai-sdg5.md) | [anchor](https://github.com/qpiai/anchor), [retreval](https://github.com/qpiai/retreval) | [anchor](https://github.com/thinkthoughts/anchor), [retreval](https://github.com/thinkthoughts/retreval); technical proposals only |
+
+Dan reports three forks. GitHub metadata confirms the three named RLT repositories exist; parent/source relationship was not exposed in the connector response. The SDK fork is pinned to commit 366788bb0c632aa85b0d943ada64fc403b55a759 for both registered protocols (NOT_RUN). Neither paper's implementation repository is confirmed; no verification or clinical outcome is claimed.
