@@ -19,3 +19,9 @@ sister.now
 - [QECLean: specifying and verifying quantum error-correcting codes (arXiv:2611.21236)](docs/research/arxiv-2611.21236.md)
 - [Quantum Topology in Lean (research release, 2026-12-23)](docs/research/quantum-topology-2026-12-23.md)
 - [Fibonacci quantum automata: explicit amplification parameters (arXiv:2612.42871)](docs/research/arxiv-2612.42871.md)
+- [QpiAI: phase-calibrated quantum state projection (arXiv:2612.40595)](docs/research/arxiv-2612.40595.md)
+- [QpiAI: classical verification of remote quantum processors (arXiv:2610.08185)](docs/research/arxiv-2610.08185.md)
+
+## Strategic outreach
+
+- [QpiAI / Curie Collective: Akansha Aggarwal and SDG 5](docs/research/qpiai-sdg5.md)
