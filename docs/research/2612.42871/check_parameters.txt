@@ -1,0 +1,3 @@
+PASS: exact rational margins, count, exponent parameter, exceptions,
+      two unsuitable parameter choices refused, modular returns 2–64.
+Exploratory checks only; conditional on note assumptions; not VERIFIED_PASS.
